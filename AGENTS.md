@@ -2,8 +2,7 @@
 
 helios-packages builds the board-specific software Helios devices need as Debian packages and
 publishes them to the Helios APT repository (helios-cloud's `AptRepository` stack), next to the
-`helios` package that kench/helios publishes. `README.md` lists the packages and what's planned
-(`helios-ffmpeg-rpi5`). Current status is in the Notion page "Helios -
+`helios` package that kench/helios publishes. `README.md` lists the packages. Current status is in the Notion page "Helios -
 Project Status and Handoff"; the boards are in "Hardware Deployment Information".
 
 ## Status (2026-11-21)
@@ -25,9 +24,10 @@ Project Status and Handoff"; the boards are in "Hardware Deployment Information"
 
 Next:
 
-1. `helios-ffmpeg-rpi5`: bring over the build from kench/raspberry-pi-5-tools (FFmpeg 9.0.2
-   with the Raspberry Pi patches, x264, SRT, plus GnuTLS for RTMPS like the RK3588 build) the
-   same way as `helios-ffmpeg-rk3588`: native arm64 in `debian:trixie`, `/usr/lib/helios-ffmpeg`.
+1. `helios-ffmpeg-rpi5` isn't needed (2026-11-26): the Pi 5 uses Raspberry Pi OS's FFmpeg. If
+   it's ever needed, bring over the build from the archived kench/raspberry-pi-5-tools (FFmpeg
+   9.0.2 with the Raspberry Pi patches, x264, SRT, plus GnuTLS for RTMPS like the RK3588 build)
+   the same way as `helios-ffmpeg-rk3588`: native arm64 in `debian:trixie`, `/usr/lib/helios-ffmpeg`.
 2. BELABOX srtla isn't packaged (owner, 2026-11-21): the boards send with irlserver's
    `srtla_send` (`helios-srtla-send`).
 

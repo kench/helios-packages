@@ -6,7 +6,7 @@ next to the `helios` package itself.
 
 | Package | Board | Contents |
 | --- | --- | --- |
-| `helios-ffmpeg-rpi5` | Raspberry Pi 5 (Pi OS Trixie) | FFmpeg with the Raspberry Pi patch set (V4L2 request HEVC decode, DRM/EGL output), libx264, libsrt |
+| `helios-ffmpeg-rpi5` | Raspberry Pi 5 (Pi OS Trixie) | **Not needed** (2026-11-26): the Pi 5 uses Raspberry Pi OS's own FFmpeg (7.1.5+rpt2: the Raspberry Pi patches, libsrt, libx264, libx265), which `helios-firstboot` installs. Reopen only if the Pi needs a newer FFmpeg |
 | `helios-ffmpeg-rk3588` | Orange Pi 5 Plus (Armbian Trixie, vendor kernel 6.1) | FFmpeg 9.0.2 with [nyanmisaka/ffmpeg-rockchip](https://github.com/nyanmisaka/ffmpeg-rockchip)'s patches: Rockchip MPP hardware decode (H.264, HEVC, VP9, AV1) and encode (H.264, HEVC), RGA scale/crop/overlay, libx264, libsrt, RTMP/RTMPS (GnuTLS). **Released** (`9.0.2-1`, component `rk3588`) |
 | `helios-gst-rockchip-rk3588` | Orange Pi 5 Plus | [BELABOX/gstreamer-rockchip](https://github.com/BELABOX/gstreamer-rockchip) (LGPL-2.1): the Rockchip MPP GStreamer elements (`mpph264enc`, `mpph265enc` with bitrate changes while running, `mppvideodec`, `mppjpegdec`), MPP and RGA static, in the private plugin directory `/usr/lib/helios-gst/gstreamer-1.0`; plus a GCC 14 build fix. Component `rk3588` |
 | `helios-belacoder` | any arm64 | [BELABOX/belacoder](https://github.com/BELABOX/belacoder) (GPL-3.0), the GStreamer SRT encoder with adaptive bitrate, as `/usr/bin/belacoder`; plus `-p` for an SRT passphrase |
@@ -18,7 +18,7 @@ next to the `helios` package itself.
 `helios-srtla-send` and `helios-ffmpeg-rk3588` are released. The adaptive bitrate encoders
 (`helios-gst-rockchip-rk3588`, `helios-belacoder`, `helios-ceracoder`) were proven on the Orange
 Pi by a build on the board (Notion: "Helios - Adaptive Bitrate Spike"); their recipes build in CI.
-`helios-ffmpeg-rpi5` is next. `AGENTS.md` lists the next steps for each package.
+`helios-ffmpeg-rpi5` isn't needed (see the table). `AGENTS.md` lists the next steps for each package.
 
 ## Packages and releases
 
@@ -64,7 +64,7 @@ deb [arch=arm64 signed-by=/usr/share/keyrings/helios-packages-archive-keyring.gp
 - Builds run natively on GitHub's arm64 runners in a pinned `debian:trixie` container (glibc
   2.41); `dpkg-shlibdeps` sets the runtime dependencies. FFmpeg's own libraries are linked
   statically, so there's no rpath.
-- Releases are tagged per package (for example `helios-ffmpeg-rpi5/9.0.2-1`) and published to the
+- Releases are tagged per package (for example `helios-ffmpeg-rk3588/9.0.2-1`) and published to the
   `trixie` suite, in a component per board (`rpi5`, `rk3588`) plus `main` for board-independent
   packages, signed with this repository's own key (above).
 - The FFmpeg builds are GPL (libx264): this public repository holds the scripts and patches,
@@ -104,8 +104,9 @@ deb [arch=arm64 signed-by=/usr/share/keyrings/helios-packages-archive-keyring.gp
   -c:v h264_rkmpp out.mp4`), the device permissions as the `helios` user, `checkasm` on the
   RK3588, and the build flags (README: "FFmpeg build flags").
 
-The Raspberry Pi 5 build comes from
-[kench/raspberry-pi-5-tools](https://github.com/kench/raspberry-pi-5-tools).
+If `helios-ffmpeg-rpi5` is ever needed, start from the archived
+[kench/raspberry-pi-5-tools](https://github.com/kench/raspberry-pi-5-tools) (read-only since
+2026-12-14): FFmpeg 9.0.2 with the 38 Raspberry Pi patches, and its cross-build scripts.
 
 ## FFmpeg build flags
 
