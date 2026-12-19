@@ -19,10 +19,12 @@ on:
 permissions:
   contents: read
 
-# One release at a time: publishing rewrites the suite's indices.
-concurrency:
-  group: release
-  cancel-in-progress: false
+# Several tags pushed at once each get a complete release. Builds and pool uploads run in
+# parallel (a package's pool files are its own); only rebuilding the suite's indices is one at a
+# time, through the index job's concurrency group. GitHub keeps one pending job per group and
+# cancels an older pending one when a newer one queues, so a run's "Index" job may show as
+# cancelled: that loses nothing, because the newer job syncs the pool after the cancelled run's
+# upload finished and indexes every package in it.
 
 env:
   AWS_REGION: us-west-2
@@ -73,10 +75,77 @@ jobs:
     with:
       package: ${{ needs.tag.outputs.package }}
 
-  publish:
-    name: Publish to the APT repository
+  # The package's own files go to the pool first, in parallel with any other release. Nothing
+  # lists them until an index job runs, and a published file is never replaced.
+  upload:
+    name: Upload to the pool
     needs: [tag, build]
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      SUITE: ${{ needs.tag.outputs.suite }}
+      COMPONENT: ${{ needs.tag.outputs.component }}
+    steps:
+      - name: Download the package
+        uses: actions/download-artifact@v8
+        with:
+          name: package-${{ needs.tag.outputs.package }}
+          path: dist
+
+      - name: AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.APT_PACKAGES_PUBLISHER_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      # The packages and their source tarballs (<package>_<version>_...). A file already in the
+      # pool is left alone if it's identical (a re-run) and refused if it isn't.
+      - name: Upload
+        env:
+          BUCKET: ${{ vars.APT_BUCKET }}
+        run: |
+          for file in dist/*; do
+            name=$(basename "$file")
+            package=${name%%_*}
+            case $name in
+              *.deb)
+                if [ "$(dpkg-deb -f "$file" Package)" != "$package" ]; then
+                  echo "::error::$name isn't named after its package"
+                  exit 1
+                fi
+                ;;
+              *_source.tar.xz) ;;
+              *) echo "::error::$name: not a .deb or a source tarball"; exit 1 ;;
+            esac
+            key=pool/$SUITE/$COMPONENT/$(printf '%.1s' "$package")/$package/$name
+            if head=$(aws s3api head-object --bucket "$BUCKET" --key "$key" 2>&1); then
+              aws s3 cp --only-show-errors "s3://$BUCKET/$key" published
+              if ! cmp -s "$file" published; then
+                echo "::error::$name is already published with different contents; bump the version"
+                exit 1
+              fi
+              rm published
+              echo "$name is already in the pool"
+            elif printf '%s' "$head" | grep -q -E '\(404\)|Not Found'; then
+              aws s3 cp --only-show-errors "$file" "s3://$BUCKET/$key"
+              echo "uploaded $name"
+            else
+              printf '%s\n' "$head" >&2
+              exit 1
+            fi
+          done
+
+  # Rebuilds and signs the suite's indices from every package in the pool, one run at a time
+  # (see the note at the top).
+  index:
+    name: Index
+    needs: [tag, upload]
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: apt-index-${{ needs.tag.outputs.suite }}
+      cancel-in-progress: false
     permissions:
       contents: read
       id-token: write
@@ -107,26 +176,21 @@ jobs:
           key=$(gpg --batch --list-secret-keys --with-colons | awk -F: '/^fpr/ { print $10; exit }')
           echo "KEY_ID=$key" >>"$GITHUB_ENV"
 
+      # Inside the concurrency group, so this includes every upload that finished before this
+      # job started: this run's own and those of any index job it replaced.
       - name: Fetch the published packages
         run: aws s3 sync --only-show-errors "s3://${{ vars.APT_BUCKET }}/pool/$SUITE" "repo/pool/$SUITE"
 
       - name: Build and sign the suite
         run: .github/scripts/build-apt-repo.sh repo "$KEY_ID" "$SUITE" "$COMPONENT" dist/*
 
-      # Packages first and InRelease last, so a device updating meanwhile sees either the old
-      # release or the complete new one.
-      - name: Upload
+      # The pool is already uploaded; the indices go next and InRelease last, so a device
+      # updating meanwhile sees either the old release or the complete new one.
+      - name: Upload the indices
         env:
           BUCKET: ${{ vars.APT_BUCKET }}
         run: |
           cd repo
-          # The packages and their source tarballs (<package>_<version>_...).
-          for file in ../dist/*; do
-            name=$(basename "$file")
-            package=${name%%_*}
-            dir=pool/$SUITE/$COMPONENT/$(printf '%.1s' "$package")/$package
-            aws s3 cp --only-show-errors "$dir/$name" "s3://$BUCKET/$dir/"
-          done
           for dir in dists/"$SUITE"/*/; do
             aws s3 cp --only-show-errors --recursive "$dir" "s3://$BUCKET/$dir"
           done
