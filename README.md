@@ -40,7 +40,10 @@ whose folder changed, and the release workflow runs it before publishing.
 To release, merge the version change to `main`, then tag that commit `<package>/<version>` (for
 example `helios-srtla-send/4.1.0-1`) and push the tag. `.github/workflows/release.yml` checks the
 tag against `package.env` and that it's on `main`, builds the package, and publishes it with
-`.github/scripts/build-apt-repo.sh` to this repository's suite of the Helios APT repository:
+`.github/scripts/build-apt-repo.sh` to this repository's suite of the Helios APT repository.
+Several tags can be pushed at once: each release builds and uploads its files to the pool in
+parallel, and only the index rebuild runs one at a time. A release whose "Index" job shows as
+cancelled was replaced by a later one, which indexed it; its package is published.
 
 | | |
 | --- | --- |
