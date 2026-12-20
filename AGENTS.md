@@ -51,6 +51,8 @@ release tag is `<package>/<version>`, so a version can't contain `~` (not allowe
 an upstream without releases use `0.0+git<date>.<hash>-1`. Never publish a version twice with
 different contents.
 
+Then regenerate the SBOM with `.github/scripts/sbom.sh` (below).
+
 ## Targets
 
 | Board | OS | glibc | Notes |
@@ -64,4 +66,8 @@ different contents.
 - This repository is public: never add keys, tokens, licensed fonts or vendor files.
 - FFmpeg with libx264 is GPL and srtla is AGPL-3.0: every release publishes its source (upstream
   refs, patches, build scripts).
+- SBOM: `sbom.cdx.json` (CycloneDX) lists every package, the upstream sources it builds from (by
+  commit), its patches and its build container, generated from the `package.env` files and
+  `patches/`. A PR that changes them regenerates it with `.github/scripts/sbom.sh` (needs `jq`);
+  the SBOM workflow fails otherwise.
 - Packages never restart services on upgrade; Helios's video module decides when streams start.

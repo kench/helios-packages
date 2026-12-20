@@ -1,0 +1,508 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "helios-packages",
+      "name": "helios-packages",
+      "description": "Board-specific Debian packages for Helios (APT suite trixie)",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/kench/helios-packages"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "pkg:deb/helios/helios-belacoder@0.0+git20261011.6588b6b-1?arch=arm64",
+      "name": "helios-belacoder",
+      "version": "0.0+git20261011.6588b6b-1",
+      "purl": "pkg:deb/helios/helios-belacoder@0.0+git20261011.6588b6b-1?arch=arm64",
+      "properties": [
+        {
+          "name": "helios:folder",
+          "value": "helios-belacoder"
+        },
+        {
+          "name": "helios:build-packages",
+          "value": "build-essential pkg-config git ca-certificates dpkg-dev xz-utils libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libsrt-gnutls-dev srt-tools gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly"
+        }
+      ],
+      "pedigree": {
+        "patches": [
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-belacoder/patches/0001-Add-p-to-set-the-SRT-passphrase.patch"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "application",
+      "bom-ref": "pkg:deb/helios/helios-ceracoder@0.0+git20260608.67c80fe-1?arch=arm64",
+      "name": "helios-ceracoder",
+      "version": "0.0+git20260608.67c80fe-1",
+      "purl": "pkg:deb/helios/helios-ceracoder@0.0+git20260608.67c80fe-1?arch=arm64",
+      "properties": [
+        {
+          "name": "helios:folder",
+          "value": "helios-ceracoder"
+        },
+        {
+          "name": "helios:build-packages",
+          "value": "build-essential pkg-config git ca-certificates dpkg-dev xz-utils libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libsrt-gnutls-dev srt-tools gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly"
+        }
+      ],
+      "pedigree": {
+        "patches": [
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-ceracoder/patches/0001-Add-p-to-set-the-SRT-passphrase.patch"
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-ceracoder/patches/0002-Set-the-encoder-s-bitrate-through-whichever-property.patch"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "application",
+      "bom-ref": "pkg:deb/helios/helios-ffmpeg-rk3588@9.0.2-1?arch=arm64",
+      "name": "helios-ffmpeg-rk3588",
+      "version": "9.0.2-1",
+      "purl": "pkg:deb/helios/helios-ffmpeg-rk3588@9.0.2-1?arch=arm64",
+      "properties": [
+        {
+          "name": "helios:folder",
+          "value": "helios-ffmpeg-rk3588"
+        },
+        {
+          "name": "helios:build-packages",
+          "value": "build-essential pkg-config git ca-certificates cmake ninja-build meson dpkg-dev xz-utils libdrm-dev libx264-dev libsrt-gnutls-dev libgnutls28-dev zlib1g-dev"
+        }
+      ],
+      "pedigree": {
+        "patches": [
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-ffmpeg-rk3588/patches/0001-lavu-add-NV15-and-NV20-bitstream-formats-support.patch"
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-ffmpeg-rk3588/patches/0002-lsws-add-NV15-and-NV20-formats-support.patch"
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-ffmpeg-rk3588/patches/0003-lavu-add-RKMPP-hwcontext.patch"
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-ffmpeg-rk3588/patches/0004-lavf-rkrga-add-RKRGA-scale-vpp-and-overlay-filters.patch"
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-ffmpeg-rk3588/patches/0005-lavc-rkmppdec-refactor-RKMPP-decoders-and-extend-cod.patch"
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-ffmpeg-rk3588/patches/0006-lavc-rkmppenc-refactor-RKMPP-encoders-and-extend-cod.patch"
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-ffmpeg-rk3588/patches/0007-swscale-fix-conversion-between-HW-mapped-frames-and-.patch"
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-ffmpeg-rk3588/patches/0008-Revert-lavfi-vf_hwupload-switch-to-query_func2.patch"
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-ffmpeg-rk3588/patches/0009-Revert-lavfi-vf_hwupload-validate-the-hw-device-in-i.patch"
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-ffmpeg-rk3588/patches/0010-Revert-avdevice-v4l2-fix-mmap_free-skipping-first-bu.patch"
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-ffmpeg-rk3588/patches/0011-Revert-avdevice-v4l2-rename-buff_data-buf_desc.patch"
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-ffmpeg-rk3588/patches/0012-Revert-avdevice-v4l2-wrap-buf_start-and-buf_len-into.patch"
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-ffmpeg-rk3588/patches/0013-Revert-avdevice-v4l2-fix-potential-memleak-when-allo.patch"
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-ffmpeg-rk3588/patches/0014-Revert-avdevice-v4l2-add-limited-support-for-multipl.patch"
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-ffmpeg-rk3588/patches/0015-avdevice-v4l2-add-v4l2-multi-planar-API-support.patch"
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-ffmpeg-rk3588/patches/0016-avdevice-v4l2-add-option-to-ignore-input-error-ignor.patch"
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-ffmpeg-rk3588/patches/0017-avdevice-v4l2-estimate-framerate-from-dv-timings-whe.patch"
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-ffmpeg-rk3588/patches/0018-v4l2-use-always-channel-0-if-driver-does-not-return-.patch"
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-ffmpeg-rk3588/patches/0019-README-update-for-ffmpeg-rockchip.patch"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "application",
+      "bom-ref": "pkg:deb/helios/helios-gst-rockchip-rk3588@1.14.4+git20260118.6453290-1?arch=arm64",
+      "name": "helios-gst-rockchip-rk3588",
+      "version": "1.14.4+git20260118.6453290-1",
+      "purl": "pkg:deb/helios/helios-gst-rockchip-rk3588@1.14.4+git20260118.6453290-1?arch=arm64",
+      "properties": [
+        {
+          "name": "helios:folder",
+          "value": "helios-gst-rockchip-rk3588"
+        },
+        {
+          "name": "helios:build-packages",
+          "value": "build-essential pkg-config git ca-certificates cmake ninja-build meson dpkg-dev xz-utils libdrm-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-tools"
+        }
+      ],
+      "pedigree": {
+        "patches": [
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-gst-rockchip-rk3588/patches/0001-mppdec-pass-the-crop-meta-as-a-GstMeta.patch"
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "url": "helios-gst-rockchip-rk3588/patches/0002-mppdec-mppenc-rename-the-debug-categories-MPP-also-d.patch"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "application",
+      "bom-ref": "pkg:deb/helios/helios-srtla-send@4.1.0-1?arch=arm64",
+      "name": "helios-srtla-send",
+      "version": "4.1.0-1",
+      "purl": "pkg:deb/helios/helios-srtla-send@4.1.0-1?arch=arm64",
+      "properties": [
+        {
+          "name": "helios:folder",
+          "value": "helios-srtla-send"
+        },
+        {
+          "name": "helios:build-tools",
+          "value": "zigbuild"
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "bom-ref": "pkg:docker/library/debian@sha256%3A9c6e381421d0f48d1b8133e573f33c185ee16cbf505eda9c4a8a4791b25ea8a6?tag=trixie",
+      "name": "debian",
+      "version": "sha256:9c6e381421d0f48d1b8133e573f33c185ee16cbf505eda9c4a8a4791b25ea8a6",
+      "purl": "pkg:docker/library/debian@sha256%3A9c6e381421d0f48d1b8133e573f33c185ee16cbf505eda9c4a8a4791b25ea8a6?tag=trixie",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "helios:tag",
+          "value": "trixie"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/BELABOX/belacoder@6588b6bddc3e0aed2eefe9506423e6f6057370c3",
+      "name": "belacoder",
+      "version": "6588b6bddc3e0aed2eefe9506423e6f6057370c3",
+      "purl": "pkg:github/BELABOX/belacoder@6588b6bddc3e0aed2eefe9506423e6f6057370c3",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/BELABOX/belacoder"
+        }
+      ],
+      "properties": [
+        {
+          "name": "helios:commit",
+          "value": "6588b6bddc3e0aed2eefe9506423e6f6057370c3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/BELABOX/camlink@a46a8867449cba39ded7a4bbbe2c3a8fcf5c14a8",
+      "name": "camlink",
+      "version": "a46a8867449cba39ded7a4bbbe2c3a8fcf5c14a8",
+      "purl": "pkg:github/BELABOX/camlink@a46a8867449cba39ded7a4bbbe2c3a8fcf5c14a8",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/BELABOX/camlink"
+        }
+      ],
+      "properties": [
+        {
+          "name": "helios:commit",
+          "value": "a46a8867449cba39ded7a4bbbe2c3a8fcf5c14a8"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/BELABOX/gstreamer-rockchip@6453290d26121659111ce3d444ec33624de7506a",
+      "name": "gstreamer-rockchip",
+      "version": "6453290d26121659111ce3d444ec33624de7506a",
+      "purl": "pkg:github/BELABOX/gstreamer-rockchip@6453290d26121659111ce3d444ec33624de7506a",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/BELABOX/gstreamer-rockchip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "helios:commit",
+          "value": "6453290d26121659111ce3d444ec33624de7506a"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/FFmpeg/FFmpeg@946fcce07b6dcd0331c8cc609192aeff5e1924f8",
+      "name": "FFmpeg",
+      "version": "n9.0.2",
+      "purl": "pkg:github/FFmpeg/FFmpeg@946fcce07b6dcd0331c8cc609192aeff5e1924f8",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/FFmpeg/FFmpeg"
+        }
+      ],
+      "properties": [
+        {
+          "name": "helios:commit",
+          "value": "946fcce07b6dcd0331c8cc609192aeff5e1924f8"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/ceralive/ceracoder@67c80fe738186f6a4a5dd79bc502894f2b05e56d",
+      "name": "ceracoder",
+      "version": "67c80fe738186f6a4a5dd79bc502894f2b05e56d",
+      "purl": "pkg:github/ceralive/ceracoder@67c80fe738186f6a4a5dd79bc502894f2b05e56d",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/ceralive/ceracoder"
+        }
+      ],
+      "properties": [
+        {
+          "name": "helios:commit",
+          "value": "67c80fe738186f6a4a5dd79bc502894f2b05e56d"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/irlserver/srtla_send@329982543dccda9ca9b99b2b90d1499fd452a7bf",
+      "name": "srtla_send",
+      "version": "v4.1.0",
+      "purl": "pkg:github/irlserver/srtla_send@329982543dccda9ca9b99b2b90d1499fd452a7bf",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/irlserver/srtla_send"
+        }
+      ],
+      "properties": [
+        {
+          "name": "helios:commit",
+          "value": "329982543dccda9ca9b99b2b90d1499fd452a7bf"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/nyanmisaka/ffmpeg-rockchip@12b8e9618e98783542cf0136f57e0011c9c6090c",
+      "name": "ffmpeg-rockchip",
+      "version": "12b8e9618e98783542cf0136f57e0011c9c6090c",
+      "purl": "pkg:github/nyanmisaka/ffmpeg-rockchip@12b8e9618e98783542cf0136f57e0011c9c6090c",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/nyanmisaka/ffmpeg-rockchip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "helios:commit",
+          "value": "12b8e9618e98783542cf0136f57e0011c9c6090c"
+        },
+        {
+          "name": "helios:branch",
+          "value": "9.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/nyanmisaka/rk-mirrors@1d330cc28551943bed3380261a5a9c6fbd58ff53",
+      "name": "rk-mirrors",
+      "version": "1d330cc28551943bed3380261a5a9c6fbd58ff53",
+      "purl": "pkg:github/nyanmisaka/rk-mirrors@1d330cc28551943bed3380261a5a9c6fbd58ff53",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/nyanmisaka/rk-mirrors"
+        }
+      ],
+      "properties": [
+        {
+          "name": "helios:commit",
+          "value": "1d330cc28551943bed3380261a5a9c6fbd58ff53"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/nyanmisaka/rk-mirrors@848b885f95587994a53216e435f650041a894e31",
+      "name": "rk-mirrors",
+      "version": "848b885f95587994a53216e435f650041a894e31",
+      "purl": "pkg:github/nyanmisaka/rk-mirrors@848b885f95587994a53216e435f650041a894e31",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/nyanmisaka/rk-mirrors"
+        }
+      ],
+      "properties": [
+        {
+          "name": "helios:commit",
+          "value": "848b885f95587994a53216e435f650041a894e31"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "helios-packages",
+      "dependsOn": [
+        "pkg:deb/helios/helios-belacoder@0.0+git20261011.6588b6b-1?arch=arm64",
+        "pkg:deb/helios/helios-ceracoder@0.0+git20260608.67c80fe-1?arch=arm64",
+        "pkg:deb/helios/helios-ffmpeg-rk3588@9.0.2-1?arch=arm64",
+        "pkg:deb/helios/helios-gst-rockchip-rk3588@1.14.4+git20260118.6453290-1?arch=arm64",
+        "pkg:deb/helios/helios-srtla-send@4.1.0-1?arch=arm64"
+      ]
+    },
+    {
+      "ref": "pkg:deb/helios/helios-belacoder@0.0+git20261011.6588b6b-1?arch=arm64",
+      "dependsOn": [
+        "pkg:docker/library/debian@sha256%3A9c6e381421d0f48d1b8133e573f33c185ee16cbf505eda9c4a8a4791b25ea8a6?tag=trixie",
+        "pkg:github/BELABOX/belacoder@6588b6bddc3e0aed2eefe9506423e6f6057370c3",
+        "pkg:github/BELABOX/camlink@a46a8867449cba39ded7a4bbbe2c3a8fcf5c14a8"
+      ]
+    },
+    {
+      "ref": "pkg:deb/helios/helios-ceracoder@0.0+git20260608.67c80fe-1?arch=arm64",
+      "dependsOn": [
+        "pkg:docker/library/debian@sha256%3A9c6e381421d0f48d1b8133e573f33c185ee16cbf505eda9c4a8a4791b25ea8a6?tag=trixie",
+        "pkg:github/BELABOX/camlink@a46a8867449cba39ded7a4bbbe2c3a8fcf5c14a8",
+        "pkg:github/ceralive/ceracoder@67c80fe738186f6a4a5dd79bc502894f2b05e56d"
+      ]
+    },
+    {
+      "ref": "pkg:deb/helios/helios-ffmpeg-rk3588@9.0.2-1?arch=arm64",
+      "dependsOn": [
+        "pkg:docker/library/debian@sha256%3A9c6e381421d0f48d1b8133e573f33c185ee16cbf505eda9c4a8a4791b25ea8a6?tag=trixie",
+        "pkg:github/FFmpeg/FFmpeg@946fcce07b6dcd0331c8cc609192aeff5e1924f8",
+        "pkg:github/nyanmisaka/ffmpeg-rockchip@12b8e9618e98783542cf0136f57e0011c9c6090c",
+        "pkg:github/nyanmisaka/rk-mirrors@1d330cc28551943bed3380261a5a9c6fbd58ff53",
+        "pkg:github/nyanmisaka/rk-mirrors@848b885f95587994a53216e435f650041a894e31"
+      ]
+    },
+    {
+      "ref": "pkg:deb/helios/helios-gst-rockchip-rk3588@1.14.4+git20260118.6453290-1?arch=arm64",
+      "dependsOn": [
+        "pkg:docker/library/debian@sha256%3A9c6e381421d0f48d1b8133e573f33c185ee16cbf505eda9c4a8a4791b25ea8a6?tag=trixie",
+        "pkg:github/BELABOX/gstreamer-rockchip@6453290d26121659111ce3d444ec33624de7506a",
+        "pkg:github/nyanmisaka/rk-mirrors@1d330cc28551943bed3380261a5a9c6fbd58ff53",
+        "pkg:github/nyanmisaka/rk-mirrors@848b885f95587994a53216e435f650041a894e31"
+      ]
+    },
+    {
+      "ref": "pkg:deb/helios/helios-srtla-send@4.1.0-1?arch=arm64",
+      "dependsOn": [
+        "pkg:github/irlserver/srtla_send@329982543dccda9ca9b99b2b90d1499fd452a7bf"
+      ]
+    }
+  ]
+}
