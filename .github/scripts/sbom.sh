@@ -12,10 +12,20 @@ set -eu
 for env in */package.env; do
     dir=${env%/package.env}
     (
-        BUILD_CONTAINER= BUILD_DEPS= BUILD_TOOLS=
+        NAME=
+        VERSION=
+        ARCH=
+        BUILD_CONTAINER=
+        BUILD_DEPS=
+        BUILD_TOOLS=
+        # shellcheck source=/dev/null
         . "./$env"
         prefixes=$(sed -n 's/^\([A-Z0-9_]*\)_REPO=.*/\1/p' "$env")
         sources=$(for p in $prefixes; do
+            repo=
+            commit=
+            tag=
+            branch=
             eval "repo=\${${p}_REPO} commit=\${${p}_COMMIT:-} tag=\${${p}_TAG:-} branch=\${${p}_BRANCH:-}"
             jq -n --arg prefix "$p" --arg repo "$repo" --arg commit "$commit" --arg tag "$tag" \
                 --arg branch "$branch" '{$prefix, $repo, $commit, $tag, $branch}'
